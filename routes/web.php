@@ -1,0 +1,42 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\CoaController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\KategoriBahanBakuController;
+use App\Http\Controllers\BahanBakuController;
+use App\Http\Controllers\PemasokController;
+use App\Http\Controllers\MitraController;
+use App\Http\Controllers\MenuController;
+use App\Http\Controllers\StokMasukController;
+use App\Http\Controllers\StokKeluarController;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+
+Route::get('/', [AuthController::class, 'index'])->name('login');
+Route::get('/login', [AuthController::class, 'index'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
+Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('checkLogin');
+Route::get('/user', [UserController::class, 'index'])->middleware('checkLogin');
+Route::resource('coa', CoaController::class)->middleware('checkLogin');
+Route::resource('kat-bahan-baku', KategoriBahanBakuController::class)->middleware('checkLogin');
+Route::resource('bahan-baku', BahanBakuController::class)->middleware('checkLogin');
+Route::resource('pemasok', PemasokController::class)->middleware('checkLogin');
+Route::resource('mitra', MitraController::class)->middleware('checkLogin');
+Route::resource('menu', MenuController::class)->middleware('checkLogin');
+Route::resource('stok-masuk', StokMasukController::class)->only(['index', 'create', 'store'])->middleware('checkLogin');
+Route::resource('stok-keluar', StokKeluarController::class)->only(['index', 'create', 'store'])->middleware('checkLogin');
+

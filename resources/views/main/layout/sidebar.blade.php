@@ -1,0 +1,48 @@
+<div class="main-sidebar">
+    <aside id="sidebar-wrapper">
+        <div class="sidebar-brand">
+            <a href="{{ url('/dashboard')}}">Pencatatan Stok AWH</a>
+        </div>
+        <div class="sidebar-brand sidebar-brand-sm">
+            <a href="{{ url('/dashboard')}}">AWH</a>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="menu-header">Dashboard</li>
+            <li class="nav-item dropdown">
+                <a href="{{ url('/dashboard')}}" class="nav-link"><i class="fas fa-fire"></i><span>Dashboard</span></a>
+            </li>
+            <li class="menu-header">Master Data</li>
+            <li class="nav-item dropdown">
+                <a href="#" class="nav-link has-dropdown"><i class="fas fa-th"></i> <span>Akun</span></a>
+                <ul class="dropdown-menu">
+                    <li><a class="nav-link" href="{{ url('/coa')}}">Coa</a></li>
+                    <li><a class="nav-link" href="{{ url('/user')}}">User Akun</a></li>
+                </ul>
+            </li>
+            <li class="nav-item dropdown">
+                <a href="#" class="nav-link has-dropdown"><i class="fas fa-th"></i> <span>Bahan Baku & Menu</span></a>
+                <ul class="dropdown-menu">
+                    <li><a class="nav-link" href="{{ url('/kat-bahan-baku')}}">Kategori Bahan Baku</a></li>
+                    <li><a class="nav-link" href="{{ url('/bahan-baku')}}">Bahan Baku</a></li>
+                    <li><a class="nav-link" href="{{ url('/menu')}}">Menu</a></li>
+                </ul>
+            </li>
+            <li class="nav-item dropdown">
+                <a href="#" class="nav-link has-dropdown"><i class="fas fa-th"></i> <span>Vendor</span></a>
+                <ul class="dropdown-menu">
+                    <li><a class="nav-link" href="{{ url('/pemasok')}}">Pemasok</a></li>
+                    <li><a class="nav-link" href="{{ url('/mitra')}}">Mitra</a></li>
+                </ul>
+            </li>
+            <li class="menu-header">Transaksi</li>
+            <li class="nav-item dropdown">
+                <a href="{{ url('/stok-masuk')}}" class="nav-link"><i class="fa fa-shopping-basket"></i><span>Stok Masuk</span></a>
+            </li>
+            <li class="nav-item dropdown">
+                <a href="{{ url('/stok-keluar')}}" class="nav-link"><i class="fa fa-shopping-cart"></i><span>Stok Keluar</span></a>
+            </li>
+            <li class="menu-header">Laporan</li>
+
+        </ul>
+    </aside>
+</div>
