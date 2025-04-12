@@ -1,20 +1,28 @@
-<?php 
+<?php
 
 namespace App\Http\Controllers;
 
 use App\Models\StokKeluarModel;
 use App\Models\MenuModel;
-use App\Models\BahanBakuModel;
+use App\Models\StokKeluarDetailModel;
 use Illuminate\Http\Request;
-use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
+
 
 class StokKeluarController extends Controller
 {
     public function index()
     {
-        $stokKeluar = StokKeluarModel::with('menu')->orderBy('tanggal', 'desc')->get();
+        $stokKeluar = StokKeluarModel::with('detail.menu')->orderBy('tanggal', 'desc')->get();
         return view('main.stokkeluar.index', compact('stokKeluar'));
     }
+
+    public function show($id)
+    {
+        $stok = StokKeluarModel::with('detail.menu.bahanBaku')->findOrFail($id);
+        return view('main.stokkeluar.show', compact('stok'));
+    }
+
 
     public function create()
     {
@@ -25,24 +33,52 @@ class StokKeluarController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'id_menu' => 'required|exists:menu,id_menu',
             'tanggal' => 'required|date',
-            'jumlah_keluar' => 'required|integer|min:1',
             'keterangan' => 'nullable|string',
+            'menu.*.id_menu' => 'required|exists:menu,id_menu',
+            'menu.*.jumlah_keluar' => 'required|integer|min:1',
         ]);
 
-        $stokKeluar = StokKeluarModel::create($request->only(['id_menu', 'tanggal', 'jumlah_keluar', 'keterangan']));
+        DB::beginTransaction();
+        try {
+            $stokKeluar = StokKeluarModel::create([
+                'tanggal' => $request->tanggal,
+                'keterangan' => $request->keterangan,
+            ]);
 
-        $menu = MenuModel::with('bahanBaku')->findOrFail($request->id_menu);
+            foreach ($request->menu as $item) {
+                $idMenu = $item['id_menu'];
+                $jumlahKeluar = $item['jumlah_keluar'];
 
-        foreach ($menu->bahanBaku as $bahan) {
-            $bahan->stok -= $bahan->pivot->kuantitas_bahan_baku * $request->jumlah_keluar;
-            $bahan->save();
+                $menu = MenuModel::with('bahanBaku')->findOrFail($idMenu);
+
+                foreach ($menu->bahanBaku as $bahan) {
+                    $totalDikurangi = $jumlahKeluar * $bahan->pivot->kuantitas_bahan_baku;
+
+                    if ($bahan->stok_bahan_baku < $totalDikurangi) {
+                        DB::rollBack();
+                        return back()->with('error', "Stok bahan baku '{$bahan->nama_bahan_baku}' tidak mencukupi. Sisa: {$bahan->stok_bahan_baku}");
+                    }
+                }
+
+                $stokKeluar->detail()->create([
+                    'id_menu' => $idMenu,
+                    'jumlah_keluar' => $jumlahKeluar,
+                    'keterangan' => $item['keterangan'] ?? null,
+                ]);
+
+                // 🔽 Update stok bahan baku setelah lolos pengecekan
+                foreach ($menu->bahanBaku as $bahan) {
+                    $totalDikurangi = $jumlahKeluar * $bahan->pivot->kuantitas_bahan_baku;
+                    $bahan->decrement('stok_bahan_baku', $totalDikurangi);
+                }
+            }
+
+            DB::commit();
+            return redirect()->route('stok-keluar.index')->with('success', 'Stok keluar berhasil disimpan');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage());
         }
-
-        return redirect()->route('stok-keluar.index')->with('success', 'Stok keluar berhasil dicatat.');
     }
 }
-
-
-?>

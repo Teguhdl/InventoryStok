@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-  @include('main.layout.head') <!-- Memasukkan file head -->
+  @include('main.layout.head')
 </head>
 
 <body>

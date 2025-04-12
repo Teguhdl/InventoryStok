@@ -137,4 +137,29 @@
     });
 </script>
 
+<script>
+    document.querySelector('form').addEventListener('submit', function (e) {
+        const bahanBakuSelects = document.querySelectorAll('.bahan-baku-select');
+        let isValid = false;
+
+        bahanBakuSelects.forEach(select => {
+            if (select.value !== "") {
+                isValid = true;
+            }
+        });
+
+        if (!isValid) {
+            e.preventDefault();
+            Swal.fire({
+                icon: 'warning',
+                title: 'Gagal!',
+                text: 'Harap pilih minimal satu bahan baku sebelum menyimpan.',
+                confirmButtonColor: '#3085d6',
+                confirmButtonText: 'OK'
+            });
+        }
+    });
+</script>
+
+
 @endsection

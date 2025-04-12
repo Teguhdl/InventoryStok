@@ -35,7 +35,7 @@ class AuthController extends Controller
             return redirect()->intended('dashboard')->with('success', 'Login berhasil!');
         }
     
-        return redirect()->back()->with('error', 'Username atau Password Anda salah.');
+        return redirect()->back()->with('loginerror', 'Username atau Password Anda salah.');
     }
 
     public function logout()

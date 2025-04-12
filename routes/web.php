@@ -39,4 +39,5 @@ Route::resource('mitra', MitraController::class)->middleware('checkLogin');
 Route::resource('menu', MenuController::class)->middleware('checkLogin');
 Route::resource('stok-masuk', StokMasukController::class)->only(['index', 'create', 'store'])->middleware('checkLogin');
 Route::resource('stok-keluar', StokKeluarController::class)->only(['index', 'create', 'store'])->middleware('checkLogin');
+Route::get('/stok-keluar/{id}', [StokKeluarController::class, 'show'])->name('stok-keluar.show');
 

@@ -20,18 +20,22 @@
                             <thead class="table-dark">
                                 <tr>
                                     <th>Tanggal</th>
-                                    <th>Menu</th>
-                                    <th>Jumlah</th>
+                                    <th>Jumlah Menu</th>
                                     <th>Keterangan</th>
+                                    <th>Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                @forelse($stokKeluar as $item)
+                                @forelse($stokKeluar as $stok)
                                     <tr>
-                                        <td>{{ \Carbon\Carbon::parse($item->tanggal)->format('d-m-Y') }}</td>
-                                        <td>{{ $item->menu->nama_menu }}</td>
-                                        <td>{{ $item->jumlah_keluar }}</td>
-                                        <td>{{ $item->keterangan ?? '-' }}</td>
+                                        <td>{{ \Carbon\Carbon::parse($stok->tanggal)->format('d-m-Y') }}</td>
+                                        <td>{{ $stok->detail->count() }}</td>
+                                        <td>{{ $stok->keterangan ?? '-' }}</td>
+                                        <td>
+                                            <a href="{{ route('stok-keluar.show', $stok->id_stok_keluar) }}" class="btn btn-sm btn-info">
+                                                Detail
+                                            </a>
+                                        </td>
                                     </tr>
                                 @empty
                                     <tr>

@@ -1,6 +1,6 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  @if(session('error'))
+  @if(session('loginerror'))
     Swal.fire({
       title: "Login Failed",
       text: "{{ session('error') }}",
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', function () {
         Swal.fire({
             icon: 'error',
             title: 'Error',
-            text: '{{ session('error') }}',
+            text: {!! json_encode(session('error')) !!},
         });
     </script>
 @endif

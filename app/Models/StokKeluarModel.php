@@ -12,14 +12,12 @@ class StokKeluarModel extends Model
     protected $primaryKey = 'id_stok_keluar';
 
     protected $fillable = [
-        'id_menu', 'tanggal', 'jumlah_keluar', 'keterangan'
+        'tanggal',
+        'keterangan', // hanya di sini
     ];
 
-    public function menu()
+    public function detail()
     {
-        return $this->belongsTo(MenuModel::class, 'id_menu');
+        return $this->hasMany(StokKeluarDetailModel::class, 'id_stok_keluar');
     }
 }
-
-
-?>
