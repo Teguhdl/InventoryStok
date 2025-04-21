@@ -14,7 +14,7 @@
 
             <div class="table-responsive mt-4">
                 <table class="table table-bordered">
-                    <thead class="table-dark">
+                    <thead class="table">
                         <tr>
                             <th>#</th>
                             <th>Menu</th>
@@ -34,8 +34,8 @@
                                         <td rowspan="{{ $detail->menu->bahanBaku->count() }}">{{ $detail->jumlah_keluar }}</td>
                                     @endif
                                     <td>{{ $bahan->nama_bahan_baku }}</td>
-                                    <td>{{ $bahan->pivot->kuantitas_bahan_baku }}</td>
-                                    <td>{{ $detail->jumlah_keluar * $bahan->pivot->kuantitas_bahan_baku }}</td>
+                                    <td>{{ $bahan->pivot->kuantitas_bahan_baku }}  {{ $bahan->tipe_bahan_baku }}</td>
+                                    <td>{{ $detail->jumlah_keluar * $bahan->pivot->kuantitas_bahan_baku }}  {{ $bahan->tipe_bahan_baku }}</td>
                                 </tr>
                             @endforeach
                         @endforeach

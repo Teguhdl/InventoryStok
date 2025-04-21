@@ -3,7 +3,7 @@
 
 <section class="section">
     <div class="section-header">
-        <h1>Tambah Stok Keluar</h1>
+        <h1>Tambah Penjualan</h1>
     </div>
     <div class="row">
         <div class="col-12">

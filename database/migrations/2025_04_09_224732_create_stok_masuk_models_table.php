@@ -14,6 +14,7 @@ return new class extends Migration
             $table->integer('id_bahan_baku'); 
             $table->date('tanggal');
             $table->integer('jumlah_masuk');
+            $table->integer('harga');
             $table->string('keterangan')->nullable();
             $table->timestamps();
 

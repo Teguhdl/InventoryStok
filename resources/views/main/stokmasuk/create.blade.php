@@ -3,7 +3,7 @@
 
 <section class="section">
     <div class="section-header">
-        <h1>Tambah Stok Masuk</h1>
+        <h1>Tambah Pembelian</h1>
     </div>
     <div class="row">
         <div class="col-12">
@@ -11,7 +11,6 @@
                 <div class="card-body">
                     <form action="{{ route('stok-masuk.store') }}" method="POST">
                         @csrf
-
                         <div class="mb-3">
                             <label for="id_pemasok" class="form-label">Pilih Pemasok</label>
                             <select name="id_pemasok" class="form-control" required>
@@ -20,11 +19,17 @@
                                 <option value="{{ $item->id_pemasok }}">{{ $item->nama_pemasok }}</option>
                                 @endforeach
                             </select>
+                            @error('id_pemasok')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
                         </div>
 
                         <div class="mb-3">
                             <label for="tanggal" class="form-label">Tanggal</label>
                             <input type="date" name="tanggal" class="form-control" required>
+                            @error('tanggal')
+                                <div class="text-danger">{{ $message }}</div>
+                            @enderror
                         </div>
 
                         <div id="bahan-baku-list">
@@ -42,20 +47,40 @@
                                                 @endforeach
                                             </select>
                                         </div>
+                                        @error('bahan_baku.0.id_bahan_baku')
+                                            <div class="text-danger">{{ $message }}</div>
+                                        @enderror
                                     </div>
+
                                     <div class="col-md-1">
                                         <label class="form-label">Tipe</label>
                                         <input type="text" class="form-control" id="tipe-bahan-0" value="-" readonly>
                                     </div>
 
-                                    <div class="col-md-3">
+                                    <div class="col-md-2">
                                         <label class="form-label">Jumlah Masuk</label>
                                         <input type="number" name="bahan_baku[0][jumlah_masuk]" class="form-control" required min="1">
+                                        @error('bahan_baku.0.jumlah_masuk')
+                                            <div class="text-danger">{{ $message }}</div>
+                                        @enderror
                                     </div>
-                                    <div class="col-md-3">
+
+                                    <div class="col-md-2">
+                                        <label class="form-label">Harga</label>
+                                        <input type="number" name="bahan_baku[0][harga]" class="form-control" min="0">
+                                        @error('bahan_baku.0.harga')
+                                            <div class="text-danger">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+
+                                    <div class="col-md-2">
                                         <label class="form-label">Keterangan</label>
                                         <input type="text" name="bahan_baku[0][keterangan]" class="form-control">
+                                        @error('bahan_baku.0.keterangan')
+                                            <div class="text-danger">{{ $message }}</div>
+                                        @enderror
                                     </div>
+
                                     <div class="col-md-1 d-flex align-items-end mb-1">
                                         <button type="button" class="btn btn-danger btn-remove">X</button>
                                     </div>
@@ -76,11 +101,11 @@
     </div>
 </section>
 
-
+<!-- script javascript sama seperti sebelumnya, tidak berubah -->
 <script>
     let index = 1;
 
-    document.getElementById('btn-add').addEventListener('click', function () {
+    document.getElementById('btn-add').addEventListener('click', function() {
         const container = document.getElementById('bahan-baku-list');
         const newItem = document.createElement('div');
         newItem.classList.add('bahan-baku-item', 'mb-3', 'border', 'p-3', 'rounded');
@@ -104,11 +129,15 @@
                     <label class="form-label">Tipe</label>
                     <input type="text" class="form-control" id="tipe-bahan-${index}" value="-" readonly>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <label class="form-label">Jumlah Masuk</label>
                     <input type="number" name="bahan_baku[${index}][jumlah_masuk]" class="form-control" required min="1">
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
+                    <label class="form-label">Harga</label>
+                    <input type="number" name="bahan_baku[${index}][harga]" class="form-control" min="0">
+                </div>
+                <div class="col-md-2">
                     <label class="form-label">Keterangan</label>
                     <input type="text" name="bahan_baku[${index}][keterangan]" class="form-control">
                 </div>
@@ -117,17 +146,18 @@
                 </div>
             </div>
         `;
+
         container.appendChild(newItem);
         index++;
     });
 
-    document.addEventListener('click', function (e) {
+    document.addEventListener('click', function(e) {
         if (e.target.classList.contains('btn-remove')) {
             e.target.closest('.bahan-baku-item').remove();
         }
     });
 
-    document.addEventListener('change', function (e) {
+    document.addEventListener('change', function(e) {
         if (e.target.classList.contains('bahan-baku-select')) {
             const selectedOption = e.target.options[e.target.selectedIndex];
             const tipe = selectedOption.getAttribute('data-tipe') || '-';
@@ -138,7 +168,7 @@
 </script>
 
 <script>
-    document.querySelector('form').addEventListener('submit', function (e) {
+    document.querySelector('form').addEventListener('submit', function(e) {
         const bahanBakuSelects = document.querySelectorAll('.bahan-baku-select');
         let isValid = false;
 
@@ -160,6 +190,5 @@
         }
     });
 </script>
-
 
 @endsection

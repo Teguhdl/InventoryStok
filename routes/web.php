@@ -12,6 +12,7 @@ use App\Http\Controllers\MitraController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\StokMasukController;
 use App\Http\Controllers\StokKeluarController;
+use App\Http\Controllers\LaporanController;
 
 /*
 |--------------------------------------------------------------------------
@@ -30,6 +31,8 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('checkLogin');
+Route::get('/jurnal', [LaporanController::class, 'jurnal'])->middleware('checkLogin');
+Route::get('/kartu-stok', [LaporanController::class, 'kartuStok'])->name('laporan.kartu-stok')->middleware('checkLogin');
 Route::get('/user', [UserController::class, 'index'])->middleware('checkLogin');
 Route::resource('coa', CoaController::class)->middleware('checkLogin');
 Route::resource('kat-bahan-baku', KategoriBahanBakuController::class)->middleware('checkLogin');

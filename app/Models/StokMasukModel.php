@@ -13,7 +13,7 @@ class StokMasukModel extends Model
     protected $primaryKey = 'id_stok_masuk';
     public $timestamps = true;
 
-    protected $fillable = ['id_pemasok', 'tanggal', 'id_bahan_baku', 'jumlah_masuk', 'keterangan'];
+    protected $fillable = ['id_pemasok', 'tanggal', 'id_bahan_baku', 'jumlah_masuk','harga','keterangan'];
 
 
     public function bahanBaku()

@@ -19,7 +19,7 @@
                                     <th>ID Bahan Baku</th>
                                     <th>Nama Bahan Baku</th>
                                     <th>Kategori</th>
-                                    <th>Stok</th>
+                                    <!-- <th>Stok</th> -->
                                     <th>Tipe</th>
                                     <th>Action</th>
                                 </tr>
@@ -30,7 +30,7 @@
                                         <td>{{ $item->id_bahan_baku }}</td>
                                         <td>{{ $item->nama_bahan_baku }}</td>
                                         <td>{{ $item->kategori->nama_kategori_bahan_baku ?? 'Tidak Diketahui' }}</td>
-                                        <td>{{ $item->stok_bahan_baku }}</td>
+                                        <!-- <td>{{ $item->stok_bahan_baku }}</td> -->
                                         <td>{{ $item->tipe_bahan_baku }}</td>
                                         <td>
                                             <a href="{{ route('bahan-baku.edit', $item->id_bahan_baku) }}" class="btn btn-warning">Edit</a>

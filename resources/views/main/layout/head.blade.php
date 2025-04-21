@@ -10,6 +10,8 @@
 
     <!-- Tambahkan SweetAlert CDN di bagian <head> -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
 
   <!-- CSS Libraries -->
   <!-- Template CSS -->
