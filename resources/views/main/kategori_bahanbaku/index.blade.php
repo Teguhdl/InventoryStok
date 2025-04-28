@@ -3,20 +3,20 @@
 
 <section class="section">
     <div class="section-header">
-        <h1>Master Data Kategori Pendapatan</h1>
+        <h1>Master Data Kategori Bahan Baku</h1>
     </div>
     <div class="row">
         <div class="col-12">
             <div class="card">
                     <div class="d-flex justify-content-end mt-3 mr-4">
-                      <a href="{{ route('kat-bahan-baku.create') }}" class="btn btn-primary">Tambah Data Kategori Pendapatan</a>
+                      <a href="{{ route('kat-bahan-baku.create') }}" class="btn btn-primary">Tambah Data Kategori Bahan Baku</a>
                     </div>
                 <div class="card-body">
                     <table class="table table-striped">
                         <thead>
                             <tr>
-                                <th>ID Kategori Pendapatan</th>
-                                <th>Nama Kategori Pendapatan</th>
+                                <th>ID Kategori Bahan Baku</th>
+                                <th>Nama Kategori Bahan Baku</th>
                                 <th>Action</th>
                             </tr>
                         </thead>

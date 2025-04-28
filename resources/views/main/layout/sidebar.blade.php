@@ -31,7 +31,7 @@
                 <a href="#" class="nav-link has-dropdown"><i class="fas fa-th"></i> <span>Vendor</span></a>
                 <ul class="dropdown-menu">
                     <li><a class="nav-link" href="{{ url('/pemasok')}}">Pemasok</a></li>
-                    <li><a class="nav-link" href="{{ url('/mitra')}}">Mitra</a></li>
+                    <!-- <li><a class="nav-link" href="{{ url('/mitra')}}">Mitra</a></li> -->
                 </ul>
             </li>
             <li class="menu-header">Transaksi</li>

@@ -3,7 +3,7 @@
 
 <section class="section">
     <div class="section-header">
-        <h1>Create New Kategori Pendapatan</h1>
+        <h1>Create New Kategori Bahan Baku</h1>
     </div>
     <div class="row">
         <div class="col-12">

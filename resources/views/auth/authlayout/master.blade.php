@@ -13,7 +13,7 @@
           <div class="p-4 m-3">
             <img src="{{ asset('assets/awh/logo_awh.png') }}" alt="logo" style="width: 80%; background-color:green;margin-left:10%;margin-right:10%" class="flex justify-content-center mb-5 mt-2">
             <h4 class="text-dark font-weight-normal text-center">Welcome to <span class="font-weight-bold">AWH </span></h4>
-            <p class="text-muted text-center">Pencatatan Kas Masuk dan Keluar AWH.</p>
+            <p class="text-muted text-center">Pencatatan Stok AWH.</p>
             @yield('content')
           </div>
         </div>
@@ -22,7 +22,7 @@
             <div class="text-light p-5 pb-2">
               <div class="mb-5 pb-3">
                 <h1 class="mb-2 display-4 font-weight-bold">Good Morning</h1>
-                <h5 class="font-weight-normal text-muted-transparent">Bali, Indonesia</h5>
+                <h5 class="font-weight-normal text-muted-transparent">Bandung, Indonesia</h5>
               </div>
               Photo by <a class="text-light bb" target="_blank" href="https://unsplash.com/photos/a8lTjWJJgLA">Justin Kauffman</a> on <a class="text-light bb" target="_blank" href="https://unsplash.com">Unsplash</a>
             </div>

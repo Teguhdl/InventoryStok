@@ -38,7 +38,7 @@
 
                         <!-- Stok Bahan Baku -->
                         <div class="form-group">
-                            <label for="stok_bahan_baku">Stok Bahan Baku</label>
+                             <!-- <label for="stok_bahan_baku">Stok Bahan Baku</label> 
                             <input 
                                 type="number" 
                                 id="stok_bahan_baku" 
@@ -47,7 +47,7 @@
                                 placeholder="Masukkan stok bahan baku" 
                                 min="0" 
                                 required>
-                        </div>
+                        </div> -->
 
                         <!-- Tipe Bahan Baku -->
                         <div class="form-group">
