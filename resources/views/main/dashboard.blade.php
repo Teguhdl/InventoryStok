@@ -6,68 +6,141 @@
         <h1>Dashboard</h1>
     </div>
     <div class="row">
+        {{-- Total Kas Masuk Harian --}}
         <div class="col-lg-3 col-md-6 col-sm-6 col-12">
             <div class="card card-statistic-1">
-                <div class="card-icon bg-primary">
-                    <i class="far fa-user"></i>
-                </div>
+                <div class="card-icon bg-primary"><i class="far fa-arrow-alt-circle-down"></i></div>
                 <div class="card-wrap">
-                    <div class="card-header">
-                        <h4>Total Data Kas Masuk</h4>
-                    </div>
+                    <div class="card-header"><h4>Kas Masuk Hari Ini</h4></div>
                     <div class="card-body">
-                        10
+                        Rp. {{ number_format($totalStokMasukHarian, 0, ',', '.') }}
                     </div>
                 </div>
             </div>
         </div>
+
+        {{-- Total Kas Keluar Harian --}}
         <div class="col-lg-3 col-md-6 col-sm-6 col-12">
             <div class="card card-statistic-1">
-                <div class="card-icon bg-danger">
-                    <i class="far fa-newspaper"></i>
-                </div>
+                <div class="card-icon bg-danger"><i class="far fa-arrow-alt-circle-up"></i></div>
                 <div class="card-wrap">
-                    <div class="card-header">
-                        <h4>Total Data Kas Keluar</h4>
-                    </div>
+                    <div class="card-header"><h4>Kas Keluar Hari Ini</h4></div>
                     <div class="card-body">
-                        42
+                    Rp. {{ number_format($totalStokKeluarHarian, 0, ',', '.') }}
                     </div>
                 </div>
             </div>
         </div>
+
+        {{-- Total Kas Masuk Bulanan --}}
         <div class="col-lg-3 col-md-6 col-sm-6 col-12">
             <div class="card card-statistic-1">
-                <div class="card-icon bg-warning">
-                    <i class="far fa-file"></i>
-                </div>
+                <div class="card-icon bg-warning"><i class="far fa-calendar-plus"></i></div>
                 <div class="card-wrap">
-                    <div class="card-header">
-                        <h4>Total Kas Masuk (Rupiah)</h4>
-                    </div>
+                    <div class="card-header"><h4>Kas Masuk Bulan Ini</h4></div>
                     <div class="card-body">
-                        1,201
+                    Rp.  {{ number_format($totalStokMasukBulanan, 0, ',', '.') }}
                     </div>
                 </div>
             </div>
         </div>
+
+        {{-- Total Kas Keluar Bulanan --}}
         <div class="col-lg-3 col-md-6 col-sm-6 col-12">
             <div class="card card-statistic-1">
-                <div class="card-icon bg-success">
-                    <i class="fas fa-circle"></i>
-                </div>
+                <div class="card-icon bg-success"><i class="far fa-calendar-minus"></i></div>
                 <div class="card-wrap">
-                    <div class="card-header">
-                        <h4>Total Kas Keluar (Rupiah)</h4>
-                    </div>
+                    <div class="card-header"><h4>Kas Keluar Bulan Ini</h4></div>
                     <div class="card-body">
-                        47
+                    Rp.  {{ number_format($totalStokKeluarBulanan, 0, ',', '.') }}
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-
+    {{-- Grafik --}}
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header"><h4>Grafik Stok Masuk (7 Hari Terakhir)</h4></div>
+                <div class="card-body">
+                    <canvas id="grafikMasuk"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header"><h4>Grafik Stok Keluar (7 Hari Terakhir)</h4></div>
+                <div class="card-body">
+                    <canvas id="grafikKeluar"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const formatRupiah = value => 'Rp ' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+
+    const grafikMasuk = document.getElementById('grafikMasuk').getContext('2d');
+    const grafikKeluar = document.getElementById('grafikKeluar').getContext('2d');
+
+    const labelMasuk = @json($grafikStokMasuk->pluck('tanggal'));
+    const dataMasuk = @json($grafikStokMasuk->pluck('total'));
+
+    const labelKeluar = @json($grafikStokKeluar->pluck('tanggal'));
+    const dataKeluar = @json($grafikStokKeluar->pluck('total'));
+
+    new Chart(grafikMasuk, {
+        type: 'line',
+        data: {
+            labels: labelMasuk,
+            datasets: [{
+                label: 'Kas Masuk',
+                data: dataMasuk,
+                borderColor: 'blue',
+                backgroundColor: 'rgba(0, 123, 255, 0.2)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    ticks: {
+                        callback: formatRupiah
+                    }
+                }
+            }
+        }
+    });
+
+    new Chart(grafikKeluar, {
+        type: 'line',
+        data: {
+            labels: labelKeluar,
+            datasets: [{
+                label: 'Kas Keluar',
+                data: dataKeluar,
+                borderColor: 'red',
+                backgroundColor: 'rgba(220, 53, 69, 0.2)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    ticks: {
+                        callback: formatRupiah
+                    }
+                }
+            }
+        }
+    });
+</script>
+
 @endsection
