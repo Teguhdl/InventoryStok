@@ -67,7 +67,9 @@
 
                                     <div class="col-md-2">
                                         <label class="form-label">Harga</label>
-                                        <input type="number" name="bahan_baku[0][harga]" class="form-control" min="0">
+                                        <input type="text" class="form-control input-harga" data-index="0" value="">
+                                        <input type="hidden" name="bahan_baku[0][harga]" class="harga-hidden-0">
+
                                         @error('bahan_baku.0.harga')
                                             <div class="text-danger">{{ $message }}</div>
                                         @enderror
@@ -135,7 +137,8 @@
                 </div>
                 <div class="col-md-2">
                     <label class="form-label">Harga</label>
-                    <input type="number" name="bahan_baku[${index}][harga]" class="form-control" min="0">
+                        <input type="text" class="form-control input-harga" data-index="${index}" value="">
+                        <input type="hidden" name="bahan_baku[${index}][harga]" class="harga-hidden-${index}">
                 </div>
                 <div class="col-md-2">
                     <label class="form-label">Keterangan</label>
@@ -189,6 +192,33 @@
             });
         }
     });
+</script>
+<script>
+    document.addEventListener('input', function (e) {
+        if (e.target.classList.contains('input-harga')) {
+            let el = e.target;
+            let angka = el.value.replace(/[^0-9]/g, '');
+            let index = el.getAttribute('data-index');
+            el.value = formatRupiah(angka, 'Rp ');
+            document.querySelector(`.harga-hidden-${index}`).value = angka;
+        }
+    });
+
+    function formatRupiah(angka, prefix) {
+        let number_string = angka.replace(/[^,\d]/g, '').toString(),
+            split = number_string.split(','),
+            sisa = split[0].length % 3,
+            rupiah = split[0].substr(0, sisa),
+            ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+
+        if (ribuan) {
+            let separator = sisa ? '.' : '';
+            rupiah += separator + ribuan.join('.');
+        }
+
+        rupiah = split[1] !== undefined ? rupiah + ',' + split[1] : rupiah;
+        return prefix + rupiah;
+    }
 </script>
 
 @endsection

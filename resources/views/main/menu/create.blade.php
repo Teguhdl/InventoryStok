@@ -17,7 +17,7 @@
                         </div>
                         <div class="form-group">
                             <label for="harga_menu">Harga Menu</label>
-                            <input type="number" id="harga_menu" name="harga_menu" class="form-control" required>
+                            <input type="text" id="harga_menu" name="harga_menu" class="form-control" required>
                         </div>
                         <div class="form-group">
                             <label for="deskripsi_menu">Deskripsi Menu</label>
@@ -70,6 +70,37 @@
 
     function removeBahanBaku(button) {
         button.parentElement.remove();
+    }
+    
+</script>
+
+
+<script>
+    const hargaInput = document.getElementById("harga_menu");
+
+    hargaInput.addEventListener("input", function(e) {
+        let value = this.value.replace(/[^0-9]/g, '');
+        if (value) {
+            this.value = formatRupiah(value, "Rp ");
+        } else {
+            this.value = "";
+        }
+    });
+
+    function formatRupiah(angka, prefix) {
+        let number_string = angka.replace(/[^,\d]/g, '').toString(),
+            split = number_string.split(','),
+            sisa = split[0].length % 3,
+            rupiah = split[0].substr(0, sisa),
+            ribuan = split[0].substr(sisa).match(/\d{3}/gi);
+
+        if (ribuan) {
+            let separator = sisa ? '.' : '';
+            rupiah += separator + ribuan.join('.');
+        }
+
+        rupiah = split[1] !== undefined ? rupiah + ',' + split[1] : rupiah;
+        return prefix + rupiah;
     }
 </script>
 
