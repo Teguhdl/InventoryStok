@@ -34,6 +34,10 @@ Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('che
 Route::get('/jurnal', [LaporanController::class, 'jurnal'])->middleware('checkLogin');
 Route::get('/kartu-stok', [LaporanController::class, 'kartuStok'])->name('laporan.kartu-stok')->middleware('checkLogin');
 Route::get('/user', [UserController::class, 'index'])->middleware('checkLogin');
+Route::get('/user/create', [UserController::class, 'create']);
+Route::post('/user/store', [UserController::class, 'store']);
+Route::get('/user/edit/{id_user}', [UserController::class, 'edit']);
+Route::put('/user/update/{id_user}', [UserController::class, 'update']);
 Route::resource('coa', CoaController::class)->middleware('checkLogin');
 Route::resource('kat-bahan-baku', KategoriBahanBakuController::class)->middleware('checkLogin');
 Route::resource('bahan-baku', BahanBakuController::class)->middleware('checkLogin');

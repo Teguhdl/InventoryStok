@@ -220,7 +220,7 @@
       </nav>
       @include('main.layout.sidebar')
       <div class="main-content">
-        @yield('content') <!-- Tempat untuk konten dari halaman lain -->
+        @yield('content')
       </div>
       @include('main.layout.footer')
     </div>

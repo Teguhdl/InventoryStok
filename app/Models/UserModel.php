@@ -14,9 +14,12 @@ class UserModel extends Model
         'nama_user',
         'username',
         'password',
+        'akses',
     ];
 
     protected $hidden = [
         'password',
     ];
+
+    
 }

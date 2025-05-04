@@ -5,12 +5,15 @@
 <section class="section">
     <div class="section-header">
         <h1>Master Data User</h1>
+       
     </div>
     <div class="row">
         <div class="col-12">
             <div class="card">
                 <div class="card-header">
-                    <h4>Basic DataTables</h4>
+                <div class="section-header-button">
+            <a href="{{ url('/user/create') }}" class="btn btn-primary">Tambah User</a>
+        </div>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
@@ -22,6 +25,7 @@
                                     <th>Nama User</th>
                                     <th>Created At</th>
                                     <th>Last Login At</th>
+                                    <th>Aksi</th> <!-- tambahkan kolom aksi -->
                                 </tr>
                             </thead>
                             <tbody>
@@ -31,7 +35,17 @@
                                         <td>{{ $user->username }}</td>
                                         <td>{{ $user->nama_user }}</td>
                                         <td>{{ $user->created_at->format('Y-m-d') }}</td>
-                                        <td>{{ $user->updated_at}}</td>
+                                        <td>{{ $user->updated_at }}</td>
+                                        <td>
+                                            <a href="{{ url('/user/edit/'.$user->id_user) }}" class="btn btn-sm btn-warning">Edit</a>
+                                            {{-- Jika mau tambahkan delete:
+                                            <form action="{{ url('/user/delete/'.$user->id_user) }}" method="POST" style="display:inline">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Yakin hapus?')">Hapus</button>
+                                            </form>
+                                            --}}
+                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>

@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
@@ -25,13 +24,12 @@ class AuthController extends Controller
     
         if ($user && $user->password === md5($request->password)) {
             $user->update(['updated_at' => now()]);
-    
             session(['user' => [
                 'id' => $user->id,
                 'nama_user' => $user->nama_user,
-                'last_update' => $user->updated_at
+                'last_update' => $user->updated_at,
+                'akses' => explode(',', $user->akses ?? '')  // Assuming 'akses' is stored as a comma-separated string
             ]]);
-    
             return redirect()->intended('dashboard')->with('success', 'Login berhasil!');
         }
     
