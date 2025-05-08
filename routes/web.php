@@ -29,6 +29,7 @@ Route::get('/', [AuthController::class, 'index'])->name('login');
 Route::get('/login', [AuthController::class, 'index'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('/reset', [DashboardController::class, 'reset'])->middleware('checkLogin');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('checkLogin');
 Route::get('/jurnal', [LaporanController::class, 'jurnal'])->middleware('checkLogin');

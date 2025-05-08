@@ -7,6 +7,10 @@ use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use App\Models\StokMasukModel;
 use App\Models\StokKeluarModel;
+use App\Models\StokKeluarDetailModel;
+use App\Models\BahanBakuModel;
+use App\Models\JurnalModel;
+
 
 class DashboardController extends Controller
 {
@@ -65,5 +69,30 @@ class DashboardController extends Controller
             'grafikStokMasuk',
             'grafikStokKeluar'
         ));
+    }
+
+    public function reset()
+    {
+        DB::transaction(function () {
+            // 1. Set semua stok bahan baku jadi 0
+            BahanBakuModel::query()->update(['stok_bahan_baku' => 0]);
+        
+            // 2. Hapus semua data di stok_masuk
+            StokMasukModel::query()->delete();
+        
+            // 3. Hapus semua data di stok_keluar_detail
+            StokKeluarDetailModel::query()->delete();
+        
+            // 4. Hapus semua data di stok_keluar
+            StokKeluarModel::query()->delete();
+        
+            // 5. Hapus semua data di jurnal
+            JurnalModel::query()->delete();
+        });
+        
+
+        return response()->json([
+            'message' => 'Data berhasil di-reset.',
+        ]);
     }
 }
