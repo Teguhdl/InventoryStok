@@ -60,7 +60,7 @@ class StokMasukController extends Controller
             }
                 // Jurnal Debet - Persediaan
                 JurnalModel::create([
-                    'kode_akun' => '603',
+                    'kode_akun' => '102',
                     'nama_akun' => 'Persediaan Bahan Baku',
                     'tgl_jurnal' => $request->tanggal,
                     'posisi_d_c' => 'Debit',
