@@ -9,6 +9,16 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-body">
+                @if ($errors->any())
+                    <div class="alert alert-danger">
+                        <strong>Terjadi kesalahan:</strong>
+                        <ul>
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
                     <form action="{{ route('menu.store') }}" method="POST">
                         @csrf
                         <div class="form-group">
@@ -17,7 +27,9 @@
                         </div>
                         <div class="form-group">
                             <label for="harga_menu">Harga Menu</label>
-                            <input type="text" id="harga_menu" name="harga_menu" class="form-control" required>
+                            <input type="text" id="harga_menu" name="harga_menu_display" class="form-control" required>
+                            <!-- Hidden input untuk dikirim ke database -->
+                            <input type="hidden" id="harga_menu_real" name="harga_menu">
                         </div>
                         <div class="form-group">
                             <label for="deskripsi_menu">Deskripsi Menu</label>
@@ -74,12 +86,18 @@
     
 </script>
 
-
 <script>
     const hargaInput = document.getElementById("harga_menu");
+    const hargaRealInput = document.getElementById("harga_menu_real");
 
     hargaInput.addEventListener("input", function(e) {
+        // Ambil angka tanpa karakter selain angka
         let value = this.value.replace(/[^0-9]/g, '');
+        
+        // Update hidden input dengan nilai asli (tanpa format)
+        hargaRealInput.value = value;
+
+        // Update tampilan dengan format Rupiah
         if (value) {
             this.value = formatRupiah(value, "Rp ");
         } else {

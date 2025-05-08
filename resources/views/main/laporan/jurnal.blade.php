@@ -54,7 +54,7 @@
                                 <td align="center">{{ $row->tgl_jurnal }}</td>
                                 <td>{{ $row->nama_akun }}</td>
                                 <td align="center">{{ $row->kode_akun }}</td>
-                                <td align="right">{{ number_format($row->nominal, 0, ',', '.') }}</td>
+                                <td align="right">Rp {{ number_format($row->nominal, 0, ',', '.') }}</td>
                                 <td></td>
                             </tr>
                             @php $totalDebit += $row->nominal; @endphp
@@ -64,7 +64,7 @@
                                 <td align="center">{{ $row->nama_akun }}</td>
                                 <td align="center">{{ $row->kode_akun }}</td>
                                 <td></td>
-                                <td align="right">{{ number_format($row->nominal, 0, ',', '.') }}</td>
+                                <td align="right">Rp {{ number_format($row->nominal, 0, ',', '.') }}</td>
                             </tr>
                             @php $totalKredit += $row->nominal; @endphp
                         @endif
@@ -72,8 +72,8 @@
 
                     <tr style="background-color: #cfe2ff; font-weight: bold;">
                         <td colspan="3" style="padding: 8px; text-align: center;">TOTAL</td>
-                        <td style="padding: 8px; text-align: right;">{{ number_format($totalDebit, 0, ',', '.') }}</td>
-                        <td style="padding: 8px; text-align: right;">{{ number_format($totalKredit, 0, ',', '.') }}</td>
+                        <td style="padding: 8px; text-align: right;">Rp {{ number_format($totalDebit, 0, ',', '.') }}</td>
+                        <td style="padding: 8px; text-align: right;">Rp {{ number_format($totalKredit, 0, ',', '.') }}</td>
                     </tr>
                 </tbody>
             </table>

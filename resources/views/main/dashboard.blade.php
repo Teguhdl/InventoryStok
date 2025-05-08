@@ -11,9 +11,9 @@
             <div class="card card-statistic-1">
                 <div class="card-icon bg-primary"><i class="far fa-arrow-alt-circle-down"></i></div>
                 <div class="card-wrap">
-                    <div class="card-header"><h4>Kas Masuk Hari Ini</h4></div>
+                    <div class="card-header"><h4>Total Stok Masuk Hari Ini</h4></div>
                     <div class="card-body">
-                        Rp. {{ number_format($totalStokMasukHarian, 0, ',', '.') }}
+                        {{ number_format($totalStokMasukHarian, 0, ',', '.') }}
                     </div>
                 </div>
             </div>
@@ -24,9 +24,9 @@
             <div class="card card-statistic-1">
                 <div class="card-icon bg-danger"><i class="far fa-arrow-alt-circle-up"></i></div>
                 <div class="card-wrap">
-                    <div class="card-header"><h4>Kas Keluar Hari Ini</h4></div>
+                    <div class="card-header"><h4>Total Stok Keluar Hari Ini</h4></div>
                     <div class="card-body">
-                    Rp. {{ number_format($totalStokKeluarHarian, 0, ',', '.') }}
+                     {{ number_format($totalStokKeluarHarian, 0, ',', '.') }}
                     </div>
                 </div>
             </div>
@@ -37,9 +37,9 @@
             <div class="card card-statistic-1">
                 <div class="card-icon bg-warning"><i class="far fa-calendar-plus"></i></div>
                 <div class="card-wrap">
-                    <div class="card-header"><h4>Kas Masuk Bulan Ini</h4></div>
+                    <div class="card-header"><h4>Total Stok Masuk Bulan Ini</h4></div>
                     <div class="card-body">
-                    Rp.  {{ number_format($totalStokMasukBulanan, 0, ',', '.') }}
+                   {{ number_format($totalStokMasukBulanan, 0, ',', '.') }}
                     </div>
                 </div>
             </div>
@@ -50,9 +50,9 @@
             <div class="card card-statistic-1">
                 <div class="card-icon bg-success"><i class="far fa-calendar-minus"></i></div>
                 <div class="card-wrap">
-                    <div class="card-header"><h4>Kas Keluar Bulan Ini</h4></div>
+                    <div class="card-header"><h4>Total Stok Keluar Bulan Ini</h4></div>
                     <div class="card-body">
-                    Rp.  {{ number_format($totalStokKeluarBulanan, 0, ',', '.') }}
+                     {{ number_format($totalStokKeluarBulanan, 0, ',', '.') }}
                     </div>
                 </div>
             </div>
@@ -63,7 +63,7 @@
     <div class="row mt-4">
         <div class="col-md-6">
             <div class="card">
-                <div class="card-header"><h4>Grafik Stok Masuk (7 Hari Terakhir)</h4></div>
+                <div class="card-header"><h4>Grafik Stok Masuk (30 Hari Terakhir)</h4></div>
                 <div class="card-body">
                     <canvas id="grafikMasuk"></canvas>
                 </div>
@@ -71,7 +71,7 @@
         </div>
         <div class="col-md-6">
             <div class="card">
-                <div class="card-header"><h4>Grafik Stok Keluar (7 Hari Terakhir)</h4></div>
+                <div class="card-header"><h4>Grafik Stok Keluar (30 Hari Terakhir)</h4></div>
                 <div class="card-body">
                     <canvas id="grafikKeluar"></canvas>
                 </div>
@@ -83,7 +83,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
-    const formatRupiah = value => 'Rp ' + value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    // Ubah ke hanya separator angka biasa (tanpa "Rp")
+    const formatAngka = value => value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 
     const grafikMasuk = document.getElementById('grafikMasuk').getContext('2d');
     const grafikKeluar = document.getElementById('grafikKeluar').getContext('2d');
@@ -99,7 +100,7 @@
         data: {
             labels: labelMasuk,
             datasets: [{
-                label: 'Kas Masuk',
+                label: 'Stok Masuk',
                 data: dataMasuk,
                 borderColor: 'blue',
                 backgroundColor: 'rgba(0, 123, 255, 0.2)',
@@ -111,8 +112,10 @@
             scales: {
                 y: {
                     ticks: {
-                        callback: formatRupiah
-                    }
+                        // Tampilkan angka stok dengan pemisah ribuan saja
+                        callback: formatAngka
+                    },
+                    beginAtZero: true // opsi supaya dimulai dari nol (lebih rapi)
                 }
             }
         }
@@ -123,7 +126,7 @@
         data: {
             labels: labelKeluar,
             datasets: [{
-                label: 'Kas Keluar',
+                label: 'Stok Keluar',
                 data: dataKeluar,
                 borderColor: 'red',
                 backgroundColor: 'rgba(220, 53, 69, 0.2)',
@@ -135,12 +138,14 @@
             scales: {
                 y: {
                     ticks: {
-                        callback: formatRupiah
-                    }
+                        callback: formatAngka
+                    },
+                    beginAtZero: true
                 }
             }
         }
     });
 </script>
+
 
 @endsection

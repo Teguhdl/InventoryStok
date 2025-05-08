@@ -18,9 +18,9 @@
                             <thead>
                                 <tr>
                                     <th class="text-center">#</th>
-                                    <th>No Akun Coa</th>
-                                    <th>Jenis Coa</th>
-                                    <th>Nama Coa</th>
+                                    <th>No Akun COA</th>
+                                    <th>Jenis COA</th>
+                                    <th>Nama COA</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>

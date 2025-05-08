@@ -16,15 +16,15 @@
                     <form method="POST" action="{{ route('coa.store') }}">
                         @csrf
                         <div class="form-group">
-                            <label for="no_coa">No Akun Coa</label>
+                            <label for="no_coa">No Akun COA</label>
                             <input type="text" name="no_coa" id="no_coa" class="form-control" required>
                         </div>
                         <div class="form-group">
-                            <label for="nama_coa">Nama Coa</label>
+                            <label for="nama_coa">Nama COA</label>
                             <input type="text" name="nama_coa" id="nama_coa" class="form-control" required>
                         </div>
                         <div class="form-group">
-                            <label for="jenis_coa">Jenis Coa</label>
+                            <label for="jenis_coa">Jenis COA</label>
                             <input type="text" name="jenis_coa" id="jenis_coa" class="form-control" required>
                         </div>
                         <button type="submit" class="btn btn-primary">Save</button>

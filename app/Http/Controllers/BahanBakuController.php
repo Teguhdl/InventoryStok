@@ -34,14 +34,13 @@ class BahanBakuController extends Controller
         $request->validate([
             'id_kategori_bahan_baku' => 'required|exists:kategori_bahanbaku,id_kategori_bahan_baku',
             'nama_bahan_baku' => 'required|string|max:255',
-            'stok_bahan_baku' => 'required|integer|min:0',
             'tipe_bahan_baku' => 'required|string|max:50',
         ]);
 
         BahanBakuModel::create([
             'id_kategori_bahan_baku' => $request->id_kategori_bahan_baku,
             'nama_bahan_baku' => $request->nama_bahan_baku,
-            'stok_bahan_baku' => $request->stok_bahan_baku,
+            'stok_bahan_baku' => 0,
             'tipe_bahan_baku' => $request->tipe_bahan_baku,
         ]);
 
@@ -66,7 +65,6 @@ class BahanBakuController extends Controller
         $request->validate([
             'id_kategori_bahan_baku' => 'required|exists:kategori_bahanbaku,id_kategori_bahan_baku',
             'nama_bahan_baku' => 'required|string|max:255',
-            'stok_bahan_baku' => 'required|integer|min:0',
             'tipe_bahan_baku' => 'required|string|max:50',
         ]);
 
@@ -74,7 +72,6 @@ class BahanBakuController extends Controller
         $bahanbaku->update([
             'id_kategori_bahan_baku' => $request->id_kategori_bahan_baku,
             'nama_bahan_baku' => $request->nama_bahan_baku,
-            'stok_bahan_baku' => $request->stok_bahan_baku,
             'tipe_bahan_baku' => $request->tipe_bahan_baku,
         ]);
 

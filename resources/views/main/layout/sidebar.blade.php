@@ -20,7 +20,7 @@
             <li class="nav-item dropdown">
                 <a href="#" class="nav-link has-dropdown"><i class="fas fa-th"></i> <span>Akun</span></a>
                 <ul class="dropdown-menu">
-                    <li><a class="nav-link" href="{{ url('/coa')}}">Coa</a></li>
+                    <li><a class="nav-link" href="{{ url('/coa')}}">COA</a></li>
                     <li><a class="nav-link" href="{{ url('/user')}}">User Akun</a></li>
                 </ul>
             </li>
