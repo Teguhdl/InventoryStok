@@ -28,7 +28,7 @@ class KategoriBahanBakuController extends Controller
             'nama_kategori_bahan_baku' => $request->nama_kategori_bahan_baku,
         ]);
 
-        return redirect()->route('kat-bahan-baku.index')->with('success', 'Kategori Pendapatan created successfully!');
+        return redirect()->route('kat-bahan-baku.index')->with('success', 'Kategori Bahan Baku created successfully!');
     }
 
     public function edit($id)
@@ -48,7 +48,7 @@ class KategoriBahanBakuController extends Controller
             'nama_kategori_bahan_baku' => $request->nama_kategori_bahan_baku,
         ]);
 
-        return redirect()->route('kat-bahan-baku.index')->with('success', 'Kategori Pendapatan updated successfully!');
+        return redirect()->route('kat-bahan-baku.index')->with('success', 'Kategori Bahan Baku updated successfully!');
     }
 
     public function destroy($id)
@@ -56,6 +56,6 @@ class KategoriBahanBakuController extends Controller
         $kategoriBahanbaku = KategoriBahanBakuModel::findOrFail($id);
         $kategoriBahanbaku->delete();
 
-        return redirect()->route('kat-bahan-baku.index')->with('success', 'Kategori Pendapatan deleted successfully!');
+        return redirect()->route('kat-bahan-baku.index')->with('success', 'Kategori Bahan Baku deleted successfully!');
     }
 }

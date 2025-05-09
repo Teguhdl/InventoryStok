@@ -31,7 +31,7 @@ class UserController extends Controller
 
         ]);
     
-        return redirect('/user')->with('success', 'User berhasil ditambahkan');
+        return redirect('/user')->with('success', 'User created successfully!');
     }
     
 
@@ -59,6 +59,6 @@ class UserController extends Controller
     
         $user->save();
     
-        return redirect('/user')->with('success', 'User berhasil diupdate');
+        return redirect('/user')->with('success', 'User updated successfully!');
     }
 }

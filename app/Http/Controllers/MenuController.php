@@ -38,7 +38,7 @@ class MenuController extends Controller
             $menu->bahanBaku()->attach($bahan['id'], ['kuantitas_bahan_baku' => $bahan['kuantitas']]);
         }
 
-        return redirect()->route('menu.index')->with('success', 'Menu berhasil ditambahkan.');
+        return redirect()->route('menu.index')->with('success', 'Menu created successfully!');
     }
 
     public function edit($id)
@@ -75,7 +75,7 @@ class MenuController extends Controller
             $menu->bahanBaku()->attach($bahan['id'], ['kuantitas_bahan_baku' => $bahan['kuantitas']]);
         }
 
-        return redirect()->route('menu.index')->with('success', 'Menu berhasil diperbarui.');
+        return redirect()->route('menu.index')->with('success', 'Menu updated successfully!');
     }
 
     public function destroy($id)
@@ -85,7 +85,7 @@ class MenuController extends Controller
         $menu->bahanBaku()->detach();
         $menu->delete();
     
-        return redirect()->route('menu.index')->with('success', 'Menu berhasil dihapus.');
+        return redirect()->route('menu.index')->with('success', 'Menu deleted successfully!');
     }
     
 }
