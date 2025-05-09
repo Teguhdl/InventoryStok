@@ -23,8 +23,9 @@
                         <!-- Harga Menu -->
                         <div class="form-group">
                             <label for="harga_menu">Harga Menu</label>
-                            <input type="text" id="harga_menu" name="harga_menu" class="form-control" 
-                                   value="Rp. {{ old('harga_menu', $menu->harga_menu) }}" required>
+                            <input type="text" id="harga_menu" name="harga_menu_display" class="form-control"   value="Rp. {{ old('harga_menu', $menu->harga_menu) }}"  required>
+                            <!-- Hidden input untuk dikirim ke database -->
+                            <input type="hidden" id="harga_menu_real" name="harga_menu"   value="Rp. {{ old('harga_menu', $menu->harga_menu) }}" >
                         </div>
 
                         <!-- Deskripsi Menu -->
@@ -98,9 +99,16 @@
 </script>
 <script>
     const hargaInput = document.getElementById("harga_menu");
+    const hargaRealInput = document.getElementById("harga_menu_real");
 
     hargaInput.addEventListener("input", function(e) {
+        // Ambil angka tanpa karakter selain angka
         let value = this.value.replace(/[^0-9]/g, '');
+        
+        // Update hidden input dengan nilai asli (tanpa format)
+        hargaRealInput.value = value;
+
+        // Update tampilan dengan format Rupiah
         if (value) {
             this.value = formatRupiah(value, "Rp ");
         } else {
