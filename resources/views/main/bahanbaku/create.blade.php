@@ -66,7 +66,7 @@
                                 <option value="">-- Pilih Tipe --</option>
                                 <option value="Pcs">Pcs</option>
                                 <option value="Gram">Gram</option>
-                                <option value="Buah">Buah</option>
+                                <option value="Pack ">Pack</option>
                                 <option value="lainnya">Lainnya</option>
                             </select>
                         </div>

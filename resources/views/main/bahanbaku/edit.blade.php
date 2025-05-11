@@ -61,7 +61,7 @@
                                 <option value="">-- Pilih Tipe --</option>
                                 <option value="Pcs" {{ $bahanbaku->tipe_bahan_baku == 'Pcs' ? 'selected' : '' }}>Pcs</option>
                                 <option value="Gram" {{ $bahanbaku->tipe_bahan_baku == 'Gram' ? 'selected' : '' }}>Gram</option>
-                                <option value="Buah" {{ $bahanbaku->tipe_bahan_baku == 'Buah' ? 'selected' : '' }}>Buah</option>
+                                <option value="Pack" {{ $bahanbaku->tipe_bahan_baku == 'Pack' ? 'selected' : '' }}>Pack</option>
                                 <option value="lainnya" {{ $bahanbaku->tipe_bahan_baku == 'lainnya' ? 'selected' : '' }}>Lainnya</option>
                             </select>
                         </div>

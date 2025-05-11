@@ -47,7 +47,7 @@
                 <a href="{{ url('/stok-masuk')}}" class="nav-link"><i class="fa fa-shopping-basket"></i><span>Pembelian</span></a>
             </li>
             <li class="nav-item dropdown">
-                <a href="{{ url('/stok-keluar')}}" class="nav-link"><i class="fa fa-shopping-cart"></i><span>Penjualan</span></a>
+                <a href="{{ url('/stok-keluar')}}" class="nav-link"><i class="fa fa-shopping-cart"></i><span>Pemakaian Bahan Baku</span></a>
             </li>
             @endif
 
@@ -57,7 +57,7 @@
                 <a href="{{ url('/jurnal')}}" class="nav-link"><i class="fa fa-fire"></i><span>Jurnal Umum</span></a>
             </li>
             <li class="nav-item dropdown">
-                <a href="{{ url('/kartu-stok')}}" class="nav-link"><i class="fa fa-fire"></i><span>Kartu Stok</span></a>
+                <a href="{{ url('/kartu-stok')}}" class="nav-link"><i class="fa fa-fire"></i><span>Daftar Stok bahan baku</span></a>
             </li>
             @endif
 

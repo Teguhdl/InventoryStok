@@ -3,7 +3,7 @@
 
 <section class="section">
     <div class="section-header">
-        <h1>Detail Penjualan</h1>
+        <h1>Detail Pemakaian bahan baku</h1>
         <a href="{{ route('stok-keluar.index') }}" class="btn btn-secondary ml-auto">← Kembali</a>
     </div>
 

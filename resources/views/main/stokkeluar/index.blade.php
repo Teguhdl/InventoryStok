@@ -3,8 +3,8 @@
 
 <section class="section">
     <div class="section-header d-flex justify-content-between align-items-center w-100">
-        <h1>Data Penjualan</h1>
-        <a href="{{ route('stok-keluar.create') }}" class="btn btn-primary">+ Tambah Penjualan</a>
+        <h1>Data Pemakaian bahan baku</h1>
+        <a href="{{ route('stok-keluar.create') }}" class="btn btn-primary">+ Tambah Pemakaian bahan baku</a>
     </div>
 
     @if(session('success'))

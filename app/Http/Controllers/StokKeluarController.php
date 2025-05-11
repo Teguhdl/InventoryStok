@@ -94,7 +94,7 @@ class StokKeluarController extends Controller
             // Jurnal: Debet ke Kas
             JurnalModel::create([
                 'kode_akun' => '101', // Kas
-                'nama_akun' => 'Kas',
+                'nama_akun' => 'Barang dalam proses-biaya bahan baku',
                 'tgl_jurnal' => $request->tanggal,
                 'posisi_d_c' => 'Debit',
                 'nominal' => $totalPenjualan,
@@ -104,7 +104,7 @@ class StokKeluarController extends Controller
             // Jurnal: Kredit ke Penjualan
             JurnalModel::create([
                 'kode_akun' => '401', // Pendapatan Penjualan
-                'nama_akun' => 'Penjualan',
+                'nama_akun' => 'Persediaan bahan baku ',
                 'tgl_jurnal' => $request->tanggal,
                 'posisi_d_c' => 'Credit',
                 'nominal' => $totalPenjualan,

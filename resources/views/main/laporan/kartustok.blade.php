@@ -3,7 +3,7 @@
 
 <section class="section">
     <div class="section-header">
-        <h1>Kartu Stok</h1>
+        <h1>Daftar Stok bahan baku</h1>
     </div>
 
     <div class="card">
@@ -23,7 +23,7 @@
 
 
             @if ($data)
-            <h5 class="text-center mt-4">KARTU STOK BARANG</h5>
+            <h5 class="text-center mt-4">Daftar Stok bahan baku</h5>
             <h6 class="text-center">Tanggal: {{ \Carbon\Carbon::parse($tanggal)->format('d/m/Y') }}</h6>
 
             <table class="table table-bordered mt-4">
@@ -31,10 +31,11 @@
                     <tr>
                         <th>Tanggal</th>
                         <th>Nama Produk</th>
-                        <th>Awal</th>
+                        <!-- <th>Awal</th> -->
                         <th>In</th>
                         <th>Out</th>
                         <th>Akhir</th>
+                        <th>Notifikasi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -42,10 +43,19 @@
                     <tr>
                         <td>{{ \Carbon\Carbon::parse($item['tanggal'])->format('d/m/Y') }}</td>
                         <td>{{ $item['nama'] }}</td>
-                        <td>{{ $item['awal'] }}</td>
+                        <!-- <td>{{ $item['awal'] }}</td> -->
                         <td>{{ $item['masuk'] }}</td>
                         <td>{{ $item['keluar'] }}</td>
                         <td>{{ $item['akhir'] }}</td>
+                        <td>
+                            @if ($item['notif_rendah'])
+                                <span class="badge bg-danger" style="color: white;">
+                                    Stok Rendah (Min: {{ $item['threshold'] }} {{ $item['tipe'] }})
+                                </span>
+                            @else
+                                <span class="badge bg-success"  style="color: white;">Aman</span>
+                            @endif
+                        </td>
                     </tr>
                     @endforeach
                 </tbody>
