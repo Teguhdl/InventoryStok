@@ -35,7 +35,7 @@
                             <label for="harga_menu">Harga Menu</label>
                             <input type="text" id="harga_menu" name="harga_menu_display" class="form-control"   value="Rp. {{ old('harga_menu', $menu->harga_menu) }}"  required>
                             <!-- Hidden input untuk dikirim ke database -->
-                            <input type="hidden" id="harga_menu_real" name="harga_menu"   value="Rp. {{ old('harga_menu', $menu->harga_menu) }}" >
+                            <input type="hidden" id="harga_menu_real" name="harga_menu"   value="{{ old('harga_menu', $menu->harga_menu) }}" >
                         </div>
 
                         <!-- Deskripsi Menu -->
