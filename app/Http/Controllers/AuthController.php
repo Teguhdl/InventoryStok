@@ -23,7 +23,7 @@ class AuthController extends Controller
         $user = UserModel::where('username', $request->username)->first();
     
         if ($user && $user->password === md5($request->password)) {
-            $user->update(['updated_at' => now()]);
+            $user->touch(); 
             session(['user' => [
                 'id' => $user->id,
                 'nama_user' => $user->nama_user,
