@@ -93,7 +93,7 @@ class StokKeluarController extends Controller
     
             // Jurnal: Debet ke Kas
             JurnalModel::create([
-                'kode_akun' => '101', // Kas
+                'kode_akun' => '103', // Kas
                 'nama_akun' => 'Barang dalam proses-biaya bahan baku',
                 'tgl_jurnal' => $request->tanggal,
                 'posisi_d_c' => 'Debit',
@@ -103,7 +103,7 @@ class StokKeluarController extends Controller
     
             // Jurnal: Kredit ke Penjualan
             JurnalModel::create([
-                'kode_akun' => '401', // Pendapatan Penjualan
+                'kode_akun' => '102', // Pendapatan Penjualan
                 'nama_akun' => 'Persediaan bahan baku ',
                 'tgl_jurnal' => $request->tanggal,
                 'posisi_d_c' => 'Credit',
@@ -112,7 +112,7 @@ class StokKeluarController extends Controller
             ]);
     
             DB::commit();
-            return redirect()->route('stok-keluar.index')->with('success', 'Stok keluar dan jurnal penjualan berhasil dicatat.');
+            return redirect()->route('stok-keluar.index')->with('success', 'Stok keluar dan jurnal pemakaian bahan baku berhasil dicatat.');
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->with('error', 'Terjadi kesalahan: ' . $e->getMessage());

@@ -79,7 +79,7 @@ class StokMasukController extends Controller
                 ]);
             });
     
-        return redirect()->route('stok-masuk.index')->with('success', 'Transaksi stok masuk berhasil!');
+        return redirect()->route('stok-masuk.index')->with('success', 'Transaksi pembelian berhasil!');
     }
     
 }

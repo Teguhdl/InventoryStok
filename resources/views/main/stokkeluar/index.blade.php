@@ -41,7 +41,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="5" class="text-center text-muted">Belum ada data Penjualan.</td>
+                                        <td colspan="5" class="text-center text-muted">Belum ada data Pemakaian Bahan Baku.</td>
                                     </tr>
                                     @endforelse
                             </tbody>
