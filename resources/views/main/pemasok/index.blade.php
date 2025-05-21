@@ -19,6 +19,7 @@
                                 <th>Nama</th>
                                 <th>Alamat</th>
                                 <th>No HP</th>
+                                <th>Status</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -30,11 +31,21 @@
                                     <td>{{ $item->alamat_pemasok }}</td>
                                     <td>{{ $item->no_hp_pemasok }}</td>
                                     <td>
+                                        @if($item->is_active)
+                                            <span class="badge badge-success">Aktif</span>
+                                        @else
+                                            <span class="badge badge-secondary">Nonaktif</span>
+                                        @endif
+                                    </td>
+                                    <td>
                                         <a href="{{ route('pemasok.edit', $item->id_pemasok) }}" class="btn btn-warning">Edit</a>
-                                        <form id="delete-form-{{ $item->id_pemasok }}" action="{{ route('pemasok.destroy', $item->id_pemasok) }}" method="POST" style="display:inline;">
+                                        <form id="toggle-form-{{ $item->id_pemasok }}" action="{{ route('pemasok.destroy', $item->id_pemasok) }}" method="POST" style="display:inline;">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="button" class="btn btn-danger" onclick="confirmDelete({{ $item->id_pemasok }})">Delete</button>
+                                            <button type="button" class="btn {{ $item->is_active ? 'btn-danger' : 'btn-success' }}"
+                                                onclick="confirmToggle({{ $item->id_pemasok }}, {{ $item->is_active ? 'false' : 'true' }})">
+                                                {{ $item->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
+                                            </button>
                                         </form>
                                     </td>
                                 </tr>
@@ -48,18 +59,18 @@
 </section>
 
 <script>
-    function confirmDelete(id) {
+    function confirmToggle(id, isActivating) {
         Swal.fire({
-            title: 'Apakah Anda Yakin?',
-            text: "Data akan dihapus!",
+            title: isActivating ? 'Aktifkan Pemasok?' : 'Nonaktifkan Pemasok?',
+            text: isActivating ? 'Pemasok akan diaktifkan kembali.' : 'Pemasok akan dinonaktifkan.',
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes, delete it!'
+            confirmButtonColor: isActivating ? '#28a745' : '#d33',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: isActivating ? 'Ya, Aktifkan!' : 'Ya, Nonaktifkan!'
         }).then((result) => {
             if (result.isConfirmed) {
-                document.getElementById('delete-form-' + id).submit();
+                document.getElementById('toggle-form-' + id).submit();
             }
         });
     }

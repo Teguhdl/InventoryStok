@@ -18,11 +18,17 @@
             @if(in_array('master', $akses))
             <li class="menu-header">Master Data</li>
             <li class="nav-item dropdown">
+              @if(in_array('coa', $akses) || in_array('akun', $akses))
                 <a href="#" class="nav-link has-dropdown"><i class="fas fa-th"></i> <span>Akun</span></a>
                 <ul class="dropdown-menu">
+                    @if(in_array('coa', $akses))
                     <li><a class="nav-link" href="{{ url('/coa')}}">COA</a></li>
+                    @endif
+                     @if(in_array('akun', $akses))
                     <li><a class="nav-link" href="{{ url('/user')}}">User Akun</a></li>
+                    @endif
                 </ul>
+             @endif
             </li>
             <li class="nav-item dropdown">
                 <a href="#" class="nav-link has-dropdown"><i class="fas fa-th"></i> <span>Bahan Baku & Menu</span></a>

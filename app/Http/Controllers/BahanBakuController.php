@@ -81,11 +81,15 @@ class BahanBakuController extends Controller
     /**
      * Menghapus bahan baku.
      */
-    public function destroy($id)
+   public function destroy($id)
     {
         $bahanbaku = BahanBakuModel::findOrFail($id);
-        $bahanbaku->delete();
+        $bahanbaku->is_active = !$bahanbaku->is_active;
+        $bahanbaku->save();
 
-        return redirect()->route('bahan-baku.index')->with('success', 'Bahan baku deleted successfully!');
+        $status = $bahanbaku->is_active ? 'diaktifkan' : 'dinonaktifkan';
+        return redirect()->route('bahan-baku.index')->with('success', "Bahan baku berhasil $status!");
     }
+
+
 }

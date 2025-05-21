@@ -32,14 +32,19 @@
                                         <td>{{ $item->kategori->nama_kategori_bahan_baku ?? 'Tidak Diketahui' }}</td>
                                         <!-- <td>{{ $item->stok_bahan_baku }}</td> -->
                                         <td>{{ $item->tipe_bahan_baku }}</td>
-                                        <td>
+                                       <td>
                                             <a href="{{ route('bahan-baku.edit', $item->id_bahan_baku) }}" class="btn btn-warning">Edit</a>
-                                            <form id="delete-form-{{ $item->id_bahan_baku }}" action="{{ route('bahan-baku.destroy', $item->id_bahan_baku) }}" method="POST" style="display:inline;">
+                                            <form id="toggle-form-{{ $item->id_bahan_baku }}" action="{{ route('bahan-baku.destroy', $item->id_bahan_baku) }}" method="POST" style="display:inline;">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="button" class="btn btn-danger" onclick="confirmDelete({{ $item->id_bahan_baku }})">Delete</button>
+                                                @if($item->is_active)
+                                                    <button type="button" class="btn btn-danger" onclick="confirmToggle({{ $item->id_bahan_baku }}, false)">Nonaktifkan</button>
+                                                @else
+                                                    <button type="button" class="btn btn-success" onclick="confirmToggle({{ $item->id_bahan_baku }}, true)">Aktifkan</button>
+                                                @endif
                                             </form>
                                         </td>
+
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -56,21 +61,26 @@
 </section>
 
 <script>
-    function confirmDelete(id) {
+    function confirmToggle(id, isActivating) {
+        const title = isActivating ? 'Aktifkan Bahan Baku?' : 'Nonaktifkan Bahan Baku?';
+        const text = isActivating ? "Data akan diaktifkan kembali." : "Data akan dinonaktifkan.";
+        const confirmText = isActivating ? 'Ya, Aktifkan!' : 'Ya, Nonaktifkan!';
+
         Swal.fire({
-            title: 'Apakah Anda Yakin?',
-            text: "Data bahan baku yang dihapus tidak dapat dikembalikan!",
+            title: title,
+            text: text,
             icon: 'warning',
             showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Ya, hapus!'
+            confirmButtonColor: isActivating ? '#28a745' : '#d33',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: confirmText
         }).then((result) => {
             if (result.isConfirmed) {
-                document.getElementById('delete-form-' + id).submit();
+                document.getElementById('toggle-form-' + id).submit();
             }
         });
     }
 </script>
+
 
 @endsection

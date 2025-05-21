@@ -31,6 +31,7 @@
                     <tr>
                         <th>Tanggal</th>
                         <th>Nama Produk</th>
+                        <th>Satuan</th>
                         <!-- <th>Awal</th> -->
                         <th>In</th>
                         <th>Out</th>
@@ -43,6 +44,7 @@
                     <tr>
                         <td>{{ \Carbon\Carbon::parse($item['tanggal'])->format('d/m/Y') }}</td>
                         <td>{{ $item['nama'] }}</td>
+                        <td>{{ $item['tipe'] }}</td>
                         <!-- <td>{{ $item['awal'] }}</td> -->
                         <td>{{ $item['masuk'] }}</td>
                         <td>{{ $item['keluar'] }}</td>
