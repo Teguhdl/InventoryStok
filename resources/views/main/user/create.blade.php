@@ -37,6 +37,8 @@
                         <div class="form-group">
                             <label>Akses</label><br>
                             <label><input type="checkbox" name="akses[]" value="master"> Master Data</label><br>
+                            <label><input type="checkbox" name="akses[]" value="coa"> Master Data Coa</label><br>
+                            <label><input type="checkbox" name="akses[]" value="akun"> Master Data Akun User</label><br>
                             <label><input type="checkbox" name="akses[]" value="transaksi"> Transaksi</label><br>
                             <label><input type="checkbox" name="akses[]" value="laporan"> Laporan</label><br>
                         </div>

@@ -51,11 +51,13 @@ class KategoriBahanBakuController extends Controller
         return redirect()->route('kat-bahan-baku.index')->with('success', 'Kategori Bahan Baku updated successfully!');
     }
 
-    public function destroy($id)
+   public function destroy($id)
     {
-        $kategoriBahanbaku = KategoriBahanBakuModel::findOrFail($id);
-        $kategoriBahanbaku->delete();
+        $data = KategoriBahanBakuModel::findOrFail($id);
+        $data->is_active = !$data->is_active;
+        $data->save();
 
-        return redirect()->route('kat-bahan-baku.index')->with('success', 'Kategori Bahan Baku deleted successfully!');
+        return redirect()->route('kat-bahan-baku.index')->with('success', 'Status berhasil diperbarui.');
     }
+
 }

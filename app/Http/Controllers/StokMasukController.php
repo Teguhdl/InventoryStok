@@ -17,13 +17,13 @@ class StokMasukController extends Controller
         return view('main.stokmasuk.index', compact('stokMasuk'));
     }
 
-    public function create()
+   public function create()
     {
-        $pemasok = PemasokModel::all();
-        $bahanBaku = BahanBakuModel::all(); 
+        $pemasok = PemasokModel::where('is_active', true)->get();
+        $bahanBaku = BahanBakuModel::where('is_active', true)->get(); 
         return view('main.stokmasuk.create', compact('pemasok', 'bahanBaku'));
     }
-    
+
     public function store(Request $request)
     {
         // dd($request->all());

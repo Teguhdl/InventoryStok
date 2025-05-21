@@ -51,11 +51,13 @@ class PemasokController extends Controller
         return redirect()->route('pemasok.index')->with('success', 'Pemasok updated successfully!');
     }
 
-    public function destroy($id)
+   public function destroy($id)
     {
-        $pemasok = PemasokModel::findOrFail($id);
-        $pemasok->delete();
+        $data = PemasokModel::findOrFail($id);
+        $data->is_active = !$data->is_active;
+        $data->save();
 
-        return redirect()->route('pemasok.index')->with('success', 'Pemasok deleted successfully!');
+        return redirect()->route('pemasok.index')->with('success', 'Status berhasil diperbarui.');
     }
+
 }
