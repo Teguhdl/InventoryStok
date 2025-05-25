@@ -20,8 +20,8 @@
                                     <th>Nama Bahan Baku</th>
                                     <th>Kategori</th>
                                     <!-- <th>Stok</th> -->
-                                    <th>Tipe</th>
-                                    <th>Action</th>
+                                    <th>Satuan</th>
+                                    <th>Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
