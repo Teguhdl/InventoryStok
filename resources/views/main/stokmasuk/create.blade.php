@@ -12,19 +12,6 @@
                     <form action="{{ route('stok-masuk.store') }}" method="POST">
                         @csrf
                         <div class="mb-3">
-                            <label for="id_pemasok" class="form-label">Pilih Pemasok</label>
-                            <select name="id_pemasok" class="form-control" required>
-                                <option value="">-- Pilih Pemasok --</option>
-                                @foreach($pemasok as $item)
-                                <option value="{{ $item->id_pemasok }}">{{ $item->nama_pemasok }}</option>
-                                @endforeach
-                            </select>
-                            @error('id_pemasok')
-                                <div class="text-danger">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <div class="mb-3">
                             <label for="tanggal" class="form-label">Tanggal</label>
                             <input type="date" name="tanggal" class="form-control" required>
                             @error('tanggal')
@@ -35,7 +22,7 @@
                         <div id="bahan-baku-list">
                             <div class="bahan-baku-item mb-3 border p-3 rounded">
                                 <div class="row">
-                                    <div class="col-md-4">
+                                    <div class="col-md-3">
                                         <label class="form-label">Bahan Baku</label>
                                         <div class="input-group">
                                             <select name="bahan_baku[0][id_bahan_baku]" class="form-control bahan-baku-select" data-index="0" required>
@@ -57,8 +44,8 @@
                                         <input type="text" class="form-control" id="tipe-bahan-0" value="-" readonly>
                                     </div>
 
-                                    <div class="col-md-2">
-                                        <label class="form-label">Jumlah Masuk</label>
+                                    <div class="col-md-1">
+                                        <label class="form-label">Jumlah</label>
                                         <input type="number" name="bahan_baku[0][jumlah_masuk]" class="form-control" required min="1">
                                         @error('bahan_baku.0.jumlah_masuk')
                                             <div class="text-danger">{{ $message }}</div>
@@ -74,6 +61,20 @@
                                             <div class="text-danger">{{ $message }}</div>
                                         @enderror
                                     </div>
+
+                                    <div class="col-md-2">
+                                        <label class="form-label">Pemasok</label>
+                                        <select name="bahan_baku[0][id_pemasok]" class="form-control" required>
+                                            <option value="">-- Pilih --</option>
+                                            @foreach($pemasok as $item)
+                                            <option value="{{ $item->id_pemasok }}">{{ $item->nama_pemasok }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('bahan_baku.0.id_pemasok')
+                                            <div class="text-danger">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+
 
                                     <div class="col-md-2">
                                         <label class="form-label">Keterangan</label>
@@ -114,7 +115,7 @@
 
         newItem.innerHTML = `
             <div class="row">
-                <div class="col-md-4">
+                <div class="col-md-3">
                     <label class="form-label">Bahan Baku</label>
                     <div class="input-group">
                         <select name="bahan_baku[${index}][id_bahan_baku]" class="form-control bahan-baku-select" data-index="${index}" required>
@@ -131,8 +132,8 @@
                     <label class="form-label">Tipe</label>
                     <input type="text" class="form-control" id="tipe-bahan-${index}" value="-" readonly>
                 </div>
-                <div class="col-md-2">
-                    <label class="form-label">Jumlah Masuk</label>
+                <div class="col-md-1">
+                    <label class="form-label">Jumlah</label>
                     <input type="number" name="bahan_baku[${index}][jumlah_masuk]" class="form-control" required min="1">
                 </div>
                 <div class="col-md-2">
@@ -140,6 +141,16 @@
                         <input type="text" class="form-control input-harga" data-index="${index}" value="">
                         <input type="hidden" name="bahan_baku[${index}][harga]" class="harga-hidden-${index}">
                 </div>
+                <div class="col-md-2">
+                    <label class="form-label">Pemasok</label>
+                    <select name="bahan_baku[${index}][id_pemasok]" class="form-control" required>
+                        <option value="">-- Pilih --</option>
+                        @foreach($pemasok as $item)
+                        <option value="{{ $item->id_pemasok }}">{{ $item->nama_pemasok }}</option>
+                        @endforeach
+                    </select>
+                </div>
+
                 <div class="col-md-2">
                     <label class="form-label">Keterangan</label>
                     <input type="text" name="bahan_baku[${index}][keterangan]" class="form-control">
