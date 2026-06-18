@@ -3,72 +3,79 @@
 
 <section class="section">
     <div class="section-header">
-        <h1>Daftar Stok bahan baku</h1>
+        <h1><i class="fas fa-clipboard-list mr-2" style="color:#FF8500"></i>Daftar Stok Bahan Baku</h1>
     </div>
 
     <div class="card">
-        <div class="card-body table-responsive">
-
+        <div class="card-body">
             <form method="GET" action="{{ route('laporan.kartu-stok') }}" class="mb-4">
-                <div class="row g-2 align-items-end">
-                    <div class="col-md-4">
-                        <label for="tanggal" class="form-label">Pilih Tanggal</label>
-                        <input type="date" name="tanggal" id="tanggal" class="form-control" value="{{ request('tanggal') }}">
+                <div class="row align-items-end">
+                    <div class="col-md-3">
+                        <label>Dari Tanggal</label>
+                        <input type="date" name="tanggal_awal" class="form-control" value="{{ $tanggalAwal }}">
                     </div>
-                    <div class="col-auto">
-                        <button type="submit" class="btn btn-primary">Tampilkan</button>
+                    <div class="col-md-3">
+                        <label>Sampai Tanggal</label>
+                        <input type="date" name="tanggal_akhir" class="form-control" value="{{ $tanggalAkhir }}">
+                    </div>
+                    <div class="col-md-6 d-flex align-items-end" style="gap:8px">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-filter mr-1"></i> Filter</button>
+                        <a href="{{ route('laporan.kartu-stok.pdf', ['tanggal_awal' => $tanggalAwal, 'tanggal_akhir' => $tanggalAkhir]) }}"
+                           class="btn btn-danger" target="_blank">
+                            <i class="fas fa-file-pdf mr-1"></i> Unduh PDF
+                        </a>
                     </div>
                 </div>
             </form>
 
+            <h5 class="text-center mt-3">Kartu Stok Bahan Baku</h5>
+            <h6 class="text-center text-muted mb-4">
+                Periode: {{ \Carbon\Carbon::parse($tanggalAwal)->format('d M Y') }}
+                s/d {{ \Carbon\Carbon::parse($tanggalAkhir)->format('d M Y') }}
+            </h6>
 
-            @if ($data)
-            <h5 class="text-center mt-4">Daftar Stok bahan baku</h5>
-            <h6 class="text-center">Tanggal: {{ \Carbon\Carbon::parse($tanggal)->format('d/m/Y') }}</h6>
-
-            <table class="table table-bordered mt-4">
-                <thead>
-                    <tr>
-                        <th>Tanggal</th>
-                        <th>Nama Produk</th>
-                        <th>Satuan</th>
-                        <!-- <th>Awal</th> -->
-                        <th>In</th>
-                        <th>Out</th>
-                        <th>Akhir</th>
-                        <th>Notifikasi</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach ($data as $item)
-                    <tr>
-                        <td>{{ \Carbon\Carbon::parse($item['tanggal'])->format('d/m/Y') }}</td>
-                        <td>{{ $item['nama'] }}</td>
-                        <td>{{ $item['tipe'] }}</td>
-                        <!-- <td>{{ $item['awal'] }}</td> -->
-                        <td>{{ $item['masuk'] }}</td>
-                        <td>{{ $item['keluar'] }}</td>
-                        <td>{{ $item['akhir'] }}</td>
-                        <td>
-                            @if ($item['notif_rendah'])
-                                <span class="badge bg-danger" style="color: white;">
-                                    Stok Rendah (Min: {{ $item['threshold'] }} {{ $item['tipe'] }})
-                                </span>
-                            @else
-                                <span class="badge bg-success"  style="color: white;">Aman</span>
-                            @endif
-                        </td>
-                    </tr>
-                    @endforeach
-                </tbody>
-            </table>
-            @elseif(request()->filled('tanggal'))
-            <div class="alert alert-warning">Tidak ada data stok pada tanggal tersebut.</div>
-            @endif
-
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered" id="kartuStokTable">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Bahan Baku</th>
+                            <th>Satuan</th>
+                            <th>Stok Awal</th>
+                            <th>Masuk (In)</th>
+                            <th>Keluar (Out)</th>
+                            <th>Stok Akhir</th>
+                            <th>Notifikasi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($data as $i => $item)
+                        <tr>
+                            <td>{{ $i + 1 }}</td>
+                            <td>{{ $item['nama'] }}</td>
+                            <td>{{ $item['tipe'] }}</td>
+                            <td>{{ $item['awal'] }}</td>
+                            <td class="text-success font-weight-bold">+{{ $item['masuk'] }}</td>
+                            <td class="text-danger font-weight-bold">-{{ $item['keluar'] }}</td>
+                            <td><strong>{{ $item['akhir'] }}</strong></td>
+                            <td>
+                                @if ($item['notif_rendah'])
+                                    <span class="badge badge-danger"><i class="fas fa-exclamation-triangle mr-1"></i>Stok Rendah</span>
+                                @else
+                                    <span class="badge badge-success"><i class="fas fa-check mr-1"></i>Aman</span>
+                                @endif
+                            </td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">Tidak ada data.</td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
-
-    </div>
     </div>
 </section>
+
 @endsection

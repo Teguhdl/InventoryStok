@@ -13,16 +13,12 @@ use App\Http\Controllers\MenuController;
 use App\Http\Controllers\StokMasukController;
 use App\Http\Controllers\StokKeluarController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\EventController;
 
 /*
 |--------------------------------------------------------------------------
 | Web Routes
 |--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
 */
 
 Route::get('/', [AuthController::class, 'index'])->name('login');
@@ -34,6 +30,7 @@ Route::get('/reset', [DashboardController::class, 'reset'])->middleware('checkLo
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('checkLogin');
 Route::get('/jurnal', [LaporanController::class, 'jurnal'])->middleware('checkLogin');
 Route::get('/kartu-stok', [LaporanController::class, 'kartuStok'])->name('laporan.kartu-stok')->middleware('checkLogin');
+Route::get('/kartu-stok/pdf', [LaporanController::class, 'kartuStokPdf'])->name('laporan.kartu-stok.pdf')->middleware('checkLogin');
 Route::get('/user', [UserController::class, 'index'])->middleware('checkLogin');
 Route::get('/user/create', [UserController::class, 'create']);
 Route::post('/user/store', [UserController::class, 'store']);
@@ -45,6 +42,7 @@ Route::resource('bahan-baku', BahanBakuController::class)->middleware('checkLogi
 Route::resource('pemasok', PemasokController::class)->middleware('checkLogin');
 Route::resource('mitra', MitraController::class)->middleware('checkLogin');
 Route::resource('menu', MenuController::class)->middleware('checkLogin');
+Route::resource('event', EventController::class)->middleware('checkLogin');
 Route::resource('stok-masuk', StokMasukController::class)->only(['index', 'create', 'store'])->middleware('checkLogin');
 Route::resource('stok-keluar', StokKeluarController::class)->only(['index', 'create', 'store'])->middleware('checkLogin');
 Route::get('/stok-keluar/{id}', [StokKeluarController::class, 'show'])->name('stok-keluar.show');

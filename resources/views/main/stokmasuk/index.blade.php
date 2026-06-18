@@ -15,8 +15,15 @@
     <div class="row">
         <div class="col-12">
             <div class="card">
-                <div class="d-flex justify-content-end mt-3 mr-4">
-                    <a href="{{ route('stok-masuk.create') }}" class="btn btn-primary">+ Tambah Pembelian</a>
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <form method="GET" action="{{ route('stok-masuk.index') }}" class="form-inline">
+                        <div class="form-group mr-2">
+                            <label class="mr-2">Pilih Tanggal</label>
+                            <input type="date" name="tanggal" class="form-control" value="{{ $filterTanggal }}">
+                        </div>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-filter mr-1"></i> Filter</button>
+                    </form>
+                    <a href="{{ route('stok-masuk.create') }}" class="btn btn-primary ml-auto"><i class="fas fa-plus mr-1"></i> Tambah Pembelian</a>
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">

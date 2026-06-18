@@ -13,11 +13,18 @@ class StokKeluarModel extends Model
 
     protected $fillable = [
         'tanggal',
-        'keterangan', // hanya di sini
+        'keterangan',
+        'jenis_pemakaian',
+        'id_event',
     ];
 
     public function detail()
     {
         return $this->hasMany(StokKeluarDetailModel::class, 'id_stok_keluar');
+    }
+
+    public function event()
+    {
+        return $this->belongsTo(EventModel::class, 'id_event');
     }
 }

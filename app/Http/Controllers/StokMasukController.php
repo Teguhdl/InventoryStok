@@ -12,10 +12,17 @@ use Illuminate\Support\Facades\DB;
 
 class StokMasukController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $stokMasuk = StokMasukModel::with(['bahanBaku', 'pemasok'])->orderBy('tanggal', 'asc')->get();
-        return view('main.stokmasuk.index', compact('stokMasuk'));
+        // Default menampilkan transaksi hari ini jika tidak ada filter
+        $filterTanggal = $request->get('tanggal', now()->format('Y-m-d'));
+
+        $stokMasuk = StokMasukModel::with(['bahanBaku', 'pemasok'])
+            ->whereDate('tanggal', $filterTanggal)
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('main.stokmasuk.index', compact('stokMasuk', 'filterTanggal'));
     }
 
     public function create()
