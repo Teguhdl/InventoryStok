@@ -19,8 +19,12 @@
                     <label>Sampai Tanggal</label>
                     <input type="date" name="tanggal_akhir" class="form-control" value="{{ request('tanggal_akhir') }}">
                 </div>
-                <div class="col-md-4 d-flex align-items-end">
+                <div class="col-md-4 d-flex align-items-end" style="gap:8px">
                     <button type="submit" class="btn btn-primary"><i class="fas fa-filter mr-1"></i> Filter</button>
+                    <a href="{{ route('laporan.jurnal.pdf', ['tanggal_awal' => request('tanggal_awal', \Carbon\Carbon::now()->startOfMonth()->toDateString()), 'tanggal_akhir' => request('tanggal_akhir', \Carbon\Carbon::now()->endOfMonth()->toDateString())]) }}"
+                       class="btn btn-danger" target="_blank">
+                        <i class="fas fa-file-pdf mr-1"></i> Unduh PDF
+                    </a>
                 </div>
             </div>
         </form>

@@ -28,7 +28,8 @@ Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/reset', [DashboardController::class, 'reset'])->middleware('checkLogin');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware('checkLogin');
-Route::get('/jurnal', [LaporanController::class, 'jurnal'])->middleware('checkLogin');
+Route::get('/jurnal', [LaporanController::class, 'jurnal'])->name('laporan.jurnal')->middleware('checkLogin');
+Route::get('/jurnal/pdf', [LaporanController::class, 'jurnalPdf'])->name('laporan.jurnal.pdf')->middleware('checkLogin');
 Route::get('/kartu-stok', [LaporanController::class, 'kartuStok'])->name('laporan.kartu-stok')->middleware('checkLogin');
 Route::get('/kartu-stok/pdf', [LaporanController::class, 'kartuStokPdf'])->name('laporan.kartu-stok.pdf')->middleware('checkLogin');
 Route::get('/user', [UserController::class, 'index'])->middleware('checkLogin');

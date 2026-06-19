@@ -31,6 +31,33 @@ class LaporanController extends Controller
         return view('main.laporan.jurnal', compact('jurnal'));
     }
 
+    public function jurnalPdf(Request $request)
+    {
+        $tanggalAwal = $request->tanggal_awal;
+        $tanggalAkhir = $request->tanggal_akhir;
+
+        if (!$tanggalAwal || !$tanggalAkhir) {
+            $tanggalAwal = Carbon::now()->startOfMonth()->toDateString();
+            $tanggalAkhir = Carbon::now()->endOfMonth()->toDateString();
+        }
+
+        $query = JurnalModel::query();
+        if ($tanggalAwal && $tanggalAkhir) {
+            $query->whereBetween('tgl_jurnal', [$tanggalAwal, $tanggalAkhir]);
+        }
+        $jurnal = $query->orderBy('tgl_jurnal', 'asc')->get();
+
+        $pdf = Pdf::loadView('main.laporan.jurnal_pdf', [
+            'jurnal'       => $jurnal,
+            'tanggalAwal'  => $tanggalAwal,
+            'tanggalAkhir' => $tanggalAkhir,
+            'generatedAt'  => Carbon::now()->format('d M Y H:i'),
+        ])->setPaper('a4', 'portrait');
+
+        $fileName = 'jurnal-umum_' . $tanggalAwal . '_sd_' . $tanggalAkhir . '.pdf';
+        return $pdf->download($fileName);
+    }
+
     /**
      * Build kartu stok data array, with optional date range.
      */
