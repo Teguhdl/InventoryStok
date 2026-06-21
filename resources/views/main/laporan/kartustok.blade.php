@@ -49,7 +49,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($data as $i => $item)
+                        @foreach ($data as $i => $item)
                         <tr>
                             <td>{{ $i + 1 }}</td>
                             <td>{{ $item['nama'] }}</td>
@@ -66,11 +66,7 @@
                                 @endif
                             </td>
                         </tr>
-                        @empty
-                        <tr>
-                            <td colspan="8" class="text-center text-muted py-4">Tidak ada data.</td>
-                        </tr>
-                        @endforelse
+                        @endforeach
                     </tbody>
                 </table>
             </div>

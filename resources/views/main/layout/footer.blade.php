@@ -69,5 +69,9 @@ document.addEventListener('DOMContentLoaded', function () {
             responsive: true,
            
         });
+
+        $('#eventTable').DataTable({
+            responsive: true,
+        });
     });
 </script>

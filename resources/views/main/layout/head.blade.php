@@ -1,7 +1,7 @@
 <!-- head.blade.php -->
 <meta charset="UTF-8">
 <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
-<title>Pencatatan Stok AWH</title>
+<title>Pencatatan Stok KKOMI</title>
 <link rel="icon" href="{{ asset('assets/kkomi.png') }}" type="image/png">
 
 <!-- General CSS Files -->

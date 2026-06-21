@@ -49,9 +49,7 @@
       <li class="{{ Request::is('pemasok*') ? 'active' : '' }}">
         <a class="nav-link" href="{{ route('pemasok.index') }}"><i class="fas fa-truck"></i> <span>Pemasok</span></a>
       </li>
-      <li class="{{ Request::is('mitra*') ? 'active' : '' }}">
-        <a class="nav-link" href="{{ route('mitra.index') }}"><i class="fas fa-handshake"></i> <span>Mitra</span></a>
-      </li>
+
       @endif
 
       @if(in_array('transaksi', $akses))

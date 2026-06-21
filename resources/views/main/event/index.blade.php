@@ -27,7 +27,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($events as $i => $event)
+                        @foreach ($events as $i => $event)
                         <tr>
                             <td>{{ $i + 1 }}</td>
                             <td><strong>{{ $event->nama_event }}</strong></td>
@@ -74,14 +74,7 @@
                                 </form>
                             </td>
                         </tr>
-                        @empty
-                        <tr>
-                            <td colspan="9" class="text-center text-muted py-4">
-                                <i class="fas fa-calendar-times fa-2x mb-2 d-block" style="color:#ccc"></i>
-                                Belum ada data event.
-                            </td>
-                        </tr>
-                        @endforelse
+                        @endforeach
                     </tbody>
                 </table>
             </div>

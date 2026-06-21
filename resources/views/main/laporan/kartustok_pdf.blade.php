@@ -95,7 +95,7 @@
 </head>
 <body>
     <div class="header">
-        <h2>AWH - Pencatatan Stok</h2>
+        <h2>KKOMI - Pencatatan Stok</h2>
         <h3>Kartu Stok Bahan Baku</h3>
         <div class="periode">
             Periode: {{ \Carbon\Carbon::parse($tanggalAwal)->format('d M Y') }}
@@ -121,10 +121,11 @@
             </tr>
         </thead>
         <tbody>
+            @php $no = 1; @endphp
             @foreach ($dataTanggal as $i => $item)
             @if($item['masuk'] > 0 || $item['keluar'] > 0)
             <tr>
-                <td class="text-center">{{ $loop->iteration }}</td>
+                <td class="text-center">{{ $no++ }}</td>
                 <td>{{ $item['nama'] }}</td>
                 <td class="text-center">{{ $item['tipe'] }}</td>
                 <td class="text-right">{{ $item['awal'] }}</td>
@@ -181,7 +182,7 @@
     </table>
 
     <div class="footer">
-        &copy; {{ date('Y') }} AWH - Pencatatan Stok Bahan Baku | Dicetak otomatis oleh sistem
+        &copy; {{ date('Y') }} KKOMI - Pencatatan Stok Bahan Baku | Dicetak otomatis oleh sistem
     </div>
 </body>
 </html>

@@ -12,11 +12,17 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
+        $this->call([
+            // Independent tables first (no FK dependencies)
+            UserSeeder::class,
+            KategoriBahanBakuSeeder::class,
+            CoaSeeder::class,
+            PemasokSeeder::class,
 
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+            // Tables with FK dependencies
+            BahanBakuSeeder::class,       // depends on kategori_bahanbaku
+            MenuSeeder::class,            // independent but needed before menu_bahan_baku
+            MenuBahanBakuSeeder::class,   // depends on menu & bahan_baku
+        ]);
     }
 }

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
-  <title>Login &mdash; Pencatatan Stok AWH</title>
+  <title>Login &mdash; Pencatatan Stok KKOMI</title>
   <link rel="icon" href="{{ asset('assets/kkomi.png') }}" type="image/png">
 
   <!-- Bootstrap CSS -->
@@ -25,7 +25,7 @@
         <img src="{{ asset('assets/kkomi.png') }}" alt="AWH Logo">
       </div>
       <h4>Selamat Datang</h4>
-      <p class="subtitle">Silakan login ke sistem Pencatatan Stok AWH</p>
+      <p class="subtitle">Silakan login ke sistem Pencatatan Stok KKOMI</p>
 
       @yield('content')
     </div>

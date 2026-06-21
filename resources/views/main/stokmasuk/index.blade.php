@@ -41,7 +41,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @forelse($stokMasuk as $item)
+                                @foreach($stokMasuk as $item)
                                     <tr>
                                         <td>{{ \Carbon\Carbon::parse($item->tanggal)->format('d-m-Y') }}</td>
                                         <td>{{ $item->bahanBaku->nama_bahan_baku }}</td>
@@ -50,13 +50,8 @@
                                         <td>{{ $item->keterangan ?? '-' }}</td>
                                         <td>Rp {{ number_format($item->harga , 0, ',', '.') }}</td>
                                         <td>{{ $item->pemasok->nama_pemasok ?? '-' }}</td>
-
                                     </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="7" class="text-center text-muted">Belum ada data Pembelian.</td>
-                                    </tr>
-                                @endforelse
+                                @endforeach
                             </tbody>
                         </table>
                     </div>

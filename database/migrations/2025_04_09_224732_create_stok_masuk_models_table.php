@@ -10,8 +10,8 @@ return new class extends Migration
     {
         Schema::create('stok_masuk', function (Blueprint $table) {
             $table->id('id_stok_masuk');
-            $table->integer('id_pemasok');
-            $table->integer('id_bahan_baku'); 
+            $table->unsignedInteger('id_pemasok');
+            $table->unsignedInteger('id_bahan_baku'); 
             $table->date('tanggal');
             $table->integer('jumlah_masuk');
             $table->integer('harga');

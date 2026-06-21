@@ -9,7 +9,7 @@ return new class extends Migration {
         Schema::create('stok_keluar_detail', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('id_stok_keluar');
-            $table->integer('id_menu');
+            $table->unsignedInteger('id_menu');
             $table->integer('jumlah_keluar');
             $table->timestamps();
 
